@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>玄枢 · AI 算卦推演｜周易六十四卦 · 梅花易数 · 八字排盘</title>
+  <meta name="description" content="玄枢是一款免费在线 AI 算卦推演工具：以《周易》《梅花易数》《渊海子平》《三命通会》《滴天髓》《穷通宝鉴》为理论框架，输入姓名与生辰，即可生成可溯源的六十四卦卦签、四柱八字命盘与半仙解读，全程浏览器本地计算。">
+  <meta name="keywords" content="AI算卦,在线算卦,免费算卦,周易算卦,周易六十四卦,梅花易数,六爻起卦,报数起卦,八字排盘,四柱八字,子平八字,命盘推演,抽签解卦,玄枢">
+  <meta name="author" content="玄枢 XUANSHU">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="application-name" content="玄枢 · AI 算卦推演">
+  <meta name="apple-mobile-web-app-title" content="玄枢">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#050810" id="meta-theme-color">
+  <link rel="canonical" href="https://xuanshu.zhouhuimin.qzz.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2382d8ff'/%3E%3Cstop offset='1' stop-color='%238a86ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='.26' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect width='64' height='64' rx='15' fill='url(%23h)'/%3E%3Ctext x='32' y='46.2' text-anchor='middle' font-family='PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif' font-size='37' font-weight='900' fill='%23051018'%3E%E7%8E%84%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="玄枢 · AI 算卦推演">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="玄枢 · AI 算卦推演｜周易六十四卦 · 梅花易数 · 八字排盘">
+  <meta property="og:description" content="免费在线 AI 算卦推演：以六部传统典籍为框架，结合生辰与此刻时空，生成可溯源的六十四卦卦签、四柱八字命盘与半仙解读。">
+  <meta property="og:url" content="https://xuanshu.zhouhuimin.qzz.io/">
+  <meta property="og:image" content="https://xuanshu.zhouhuimin.qzz.io/img/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="玄枢 · AI 算卦推演：周易六十四卦 · 梅花易数 · 子平八字">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="玄枢 · AI 算卦推演｜周易六十四卦 · 梅花易数 · 八字排盘">
+  <meta name="twitter:description" content="免费在线 AI 算卦推演：结合生辰与此刻时空，生成可溯源的卦签、命盘与半仙解读。">
+  <meta name="twitter:image" content="https://xuanshu.zhouhuimin.qzz.io/img/og-cover.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://xuanshu.zhouhuimin.qzz.io/#website",
+        "url": "https://xuanshu.zhouhuimin.qzz.io/",
+        "name": "玄枢 · AI 算卦推演",
+        "alternateName": ["玄枢", "XUANSHU", "玄枢算卦", "玄枢推演"],
+        "description": "以六部传统典籍为理论框架的免费在线 AI 算卦推演工具，生成可溯源的六十四卦卦签、四柱八字命盘与半仙解读。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://xuanshu.zhouhuimin.qzz.io/#brand" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://xuanshu.zhouhuimin.qzz.io/#brand",
+        "name": "玄枢 XUANSHU",
+        "url": "https://xuanshu.zhouhuimin.qzz.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://xuanshu.zhouhuimin.qzz.io/img/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://xuanshu.zhouhuimin.qzz.io/#app",
+        "name": "玄枢 · AI 算卦推演",
+        "url": "https://xuanshu.zhouhuimin.qzz.io/",
+        "description": "输入姓名、性别、生辰与测试时间，按四柱排盘、梅花易数起卦、体用生克、大运流年四段管线推演，生成可溯源、可解释的东方命理卦签。",
+        "applicationCategory": "LifestyleApplication",
+        "applicationSubCategory": "周易算卦 · 梅花易数 · 八字排盘",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "支持 HTML5 与 JavaScript 的现代浏览器",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "image": "https://xuanshu.zhouhuimin.qzz.io/img/og-cover.jpg",
+        "featureList": [
+          "周易六十四卦：时间起卦与报数起卦",
+          "梅花易数：本卦、互卦、变卦、体用生克、四时卦气",
+          "四柱八字排盘：十神藏干、旺衰喜用、大运流年",
+          "六部典籍出处标注与半仙解读",
+          "浏览器本地计算，星枢科技 / 竹简古风双主题，卦签导出"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY",
+          "description": "基础推演免费；通过支付宝解锁半仙解读与完整卦签下载"
+        },
+        "publisher": { "@id": "https://xuanshu.zhouhuimin.qzz.io/#brand" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://xuanshu.zhouhuimin.qzz.io/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "玄枢是什么？是一款什么样的算卦工具？",
+            "acceptedAnswer": { "@type": "Answer", "text": "玄枢（XUANSHU）是一款免费的在线 AI 算卦推演应用。它把《周易》《梅花易数》《渊海子平》《三命通会》《滴天髓》《穷通宝鉴》六部传统典籍的规则整理为本地推演引擎，结合命主生辰与测试时间，生成可溯源、可解释的六十四卦卦签、四柱八字命盘与半仙解读。无需安装，手机、平板与电脑浏览器均可直接使用，基础推演完全免费。" }
+          },
+          {
+            "@type": "Question",
+            "name": "玄枢如何起卦和排盘？",
+            "acceptedAnswer": { "@type": "Answer", "text": "玄枢支持两种梅花易数起卦方式：时间起卦按年支、农历月、农历日取上卦，再加时支取下卦与动爻；报数起卦由用户输入三个 1—999 的整数，分别定为上卦、下卦与动爻。同时按公历或农历生辰排定四柱八字，推算十神藏干、旺衰喜用、大运流年，并排出本卦、互卦、变卦，参合体用生克与四时卦气给出解读。" }
+          },
+          {
+            "@type": "Question",
+            "name": "使用玄枢算卦需要提供哪些信息？出生时辰不详怎么办？",
+            "acceptedAnswer": { "@type": "Answer", "text": "只需填写姓名或昵称、性别、出生日期（公历或农历均可）、出生时间、测试时间与所问事项，选填一句心中所念。若出生时辰不详，可勾选「时辰不详，暂以午时排盘」，卦签中会明确标注该前提。所问事项涵盖人生运势、婚姻感情、事业功名、财运、学业考试与健康平安六个方向。" }
+          },
+          {
+            "@type": "Question",
+            "name": "我的出生信息和个人隐私会泄露吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "排盘与推演在你的浏览器本地完成，出生信息不会上传服务器。仅当你主动点击「付费解锁」时，所填信息会随订单提交到服务器，用于生成并恢复半仙解读；解锁记录保存在你本机浏览器与当前浏览器身份（服务端会话）下，不会公开展示或分享给第三方。" }
+          },
+          {
+            "@type": "Question",
+            "name": "卦签结果是固定的吗？同一个问题可以反复算吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "卦签由签号标识，签号由测试时间决定：同一输入与同一测试时间会得到可复现的卦签，更换测试时间则会生成新的签号。传统上讲究「一事一占」，建议同一问题不要短时间内反复起卦；结果仅作传统文化研究、娱乐与自我省思参考，不构成医疗、投资、法律、婚恋或职业等现实决策建议。" }
+          },
+          {
+            "@type": "Question",
+            "name": "半仙解读包含什么？如何解锁与下载完整卦签？",
+            "acceptedAnswer": { "@type": "Answer", "text": "基础卦签与命盘可免费查看。通过支付宝购买权益并核销解锁半仙解读后，可查看格局总纲、十神心性、五年流年、所问深断、六事次序、开运忌避六张深度卡，以及要点速览与延伸问答，并可将包含全部解读的单文件 HTML 卦签下载到本地离线保存。当前支持支付宝收款，支付状态与权益以服务端查询、核销结果为准。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-theme="tech">
+  <a class="skip-link" href="#oracle">跳到推演台</a>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <!-- 星枢科技 · 全屏 3D 宇宙星空背景（古风主题下隐藏，失败时回退到 2D 星空） -->
+  <div class="cosmos3d" id="cosmos3d" aria-hidden="true"></div>
+
+  <!-- 主题背景装饰 -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="tech-only tech-scanlines"></div>
+    <svg class="ink-mountains classic-only" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <path class="ink-m3" d="M0,300 C110,270 170,180 280,210 C360,232 410,140 520,165 C610,186 680,270 780,250 C880,230 950,130 1070,160 C1180,188 1250,260 1340,235 C1390,222 1420,240 1440,250 L1440,420 L0,420 Z"/>
+      <path class="ink-m2" d="M0,340 C90,318 160,260 250,285 C330,308 390,245 470,260 C570,279 640,350 740,325 C850,297 920,220 1030,250 C1140,280 1210,345 1300,320 C1360,303 1410,330 1440,342 L1440,420 L0,420 Z"/>
+      <path class="ink-m1" d="M0,380 C130,360 220,332 330,350 C440,368 520,330 620,340 C740,352 820,392 930,372 C1040,352 1130,320 1240,342 C1330,360 1390,382 1440,376 L1440,420 L0,420 Z"/>
+    </svg>
+  </div>
+
+  <!-- 顶栏 -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="玄枢 · 返回首页">
+      <span class="brand-seal" aria-hidden="true"><span>玄</span><span>枢</span></span>
+      <span class="brand-text">
+        <strong>玄枢</strong>
+        <small><span class="tech-only">XUANSHU // ORACLE ENGINE</span><span class="classic-only">观象 · 推数 · 知机</span></small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#oracle"><span class="tech-only">01 推演台</span><span class="classic-only">推演台</span></a>
+      <a href="#report" id="nav-report"><span class="tech-only">02 卦签</span><span class="classic-only">卦签</span></a>
+      <a href="#classics"><span class="tech-only">03 典籍</span><span class="classic-only">典籍</span></a>
+      <a href="#faq"><span class="tech-only">04 问答</span><span class="classic-only">问答</span></a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="切换视觉风格">
+      <button type="button" class="theme-btn active" data-set-theme="tech" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+        <span>星枢科技</span>
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="classic" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 16h13M9 8h6M9 11h6"/></svg>
+        <span>竹简古风</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span class="tech-only">ORACLE ENGINE // 周易 · 梅花易数 · 子平八字</span>
+          <span class="classic-only">易与天地准，故能弥纶天地之道</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="t-1">观象</span><span class="t-dot">·</span><span class="t-2">推数</span><span class="t-dot">·</span><span class="t-3">知机</span>
+          <span class="title-seal classic-only" aria-hidden="true">玄枢</span>
+        </h1>
+        <p class="hero-lead tech-only">以《周易》卦象为骨、《梅花易数》体用为脉、子平八字为基，结合你的生辰与此刻时空，生成一份<strong>可溯源、可解释</strong>的东方命理推演。</p>
+        <p class="hero-lead classic-only">援《周易》以立象，参《梅花》以辨体用，合子平之法以推命。愿此一签，作照见己心之镜，而非缚人之绳。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#oracle">
+            <span class="tech-only">启动推演引擎</span><span class="classic-only">入席问卦</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#classics">
+            <span class="tech-only">查看理论引擎</span><span class="classic-only">展阅所依典籍</span>
+          </a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>06</dt><dd>部典籍</dd></div>
+          <div><dt>64</dt><dd>卦象</dd></div>
+          <div><dt>384</dt><dd>爻辞</dd></div>
+          <div><dt>100%</dt><dd>本地计算</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art">
+        <div class="bagua-wrap">
+          <div class="bagua3d" id="bagua3d" aria-hidden="true"></div>
+          <svg class="bagua bagua-fallback" viewBox="0 0 600 600" role="img" aria-label="先后天八卦与太极图">
+            <circle class="ring ring-a" cx="300" cy="300" r="281"/>
+            <circle class="ring ring-thin" cx="300" cy="300" r="268"/>
+            <circle class="ring ring-b" cx="300" cy="300" r="226"/>
+            <circle class="ring ring-ticks" cx="300" cy="300" r="214"/>
+            <circle class="ring ring-c" cx="300" cy="300" r="126"/>
+            <circle class="ring ring-d" cx="300" cy="300" r="106"/>
+
+            <!-- 十二地支 / 十二宫位 -->
+            <g class="branches">
+              <text class="branch-label classic-only" x="300" y="48" text-anchor="middle" dominant-baseline="central">子</text>
+              <text class="branch-label classic-only" x="426" y="82" text-anchor="middle" dominant-baseline="central">丑</text>
+              <text class="branch-label classic-only" x="518" y="174" text-anchor="middle" dominant-baseline="central">寅</text>
+              <text class="branch-label classic-only" x="552" y="300" text-anchor="middle" dominant-baseline="central">卯</text>
+              <text class="branch-label classic-only" x="518" y="426" text-anchor="middle" dominant-baseline="central">辰</text>
+              <text class="branch-label classic-only" x="426" y="518" text-anchor="middle" dominant-baseline="central">巳</text>
+              <text class="branch-label classic-only" x="300" y="552" text-anchor="middle" dominant-baseline="central">午</text>
+              <text class="branch-label classic-only" x="174" y="518" text-anchor="middle" dominant-baseline="central">未</text>
+              <text class="branch-label classic-only" x="82" y="426" text-anchor="middle" dominant-baseline="central">申</text>
+              <text class="branch-label classic-only" x="48" y="300" text-anchor="middle" dominant-baseline="central">酉</text>
+              <text class="branch-label classic-only" x="82" y="174" text-anchor="middle" dominant-baseline="central">戌</text>
+              <text class="branch-label classic-only" x="174" y="82" text-anchor="middle" dominant-baseline="central">亥</text>
+              <text class="branch-code tech-only" x="300" y="48" text-anchor="middle" dominant-baseline="central">01</text>
+              <text class="branch-code tech-only" x="426" y="82" text-anchor="middle" dominant-baseline="central">02</text>
+              <text class="branch-code tech-only" x="518" y="174" text-anchor="middle" dominant-baseline="central">03</text>
+              <text class="branch-code tech-only" x="552" y="300" text-anchor="middle" dominant-baseline="central">04</text>
+              <text class="branch-code tech-only" x="518" y="426" text-anchor="middle" dominant-baseline="central">05</text>
+              <text class="branch-code tech-only" x="426" y="518" text-anchor="middle" dominant-baseline="central">06</text>
+              <text class="branch-code tech-only" x="300" y="552" text-anchor="middle" dominant-baseline="central">07</text>
+              <text class="branch-code tech-only" x="174" y="518" text-anchor="middle" dominant-baseline="central">08</text>
+              <text class="branch-code tech-only" x="82" y="426" text-anchor="middle" dominant-baseline="central">09</text>
+              <text class="branch-code tech-only" x="48" y="300" text-anchor="middle" dominant-baseline="central">10</text>
+              <text class="branch-code tech-only" x="82" y="174" text-anchor="middle" dominant-baseline="central">11</text>
+              <text class="branch-code tech-only" x="174" y="82" text-anchor="middle" dominant-baseline="central">12</text>
+            </g>
+
+            <!-- 先天八卦圆图：乾南 → 巽西南 → 坎西 → 艮西北 → 坤北 → 震东北 → 离东 → 兑东南 -->
+            <g class="tri tri-qian" transform="translate(300 116)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="42" height="5" rx="2.5"/><rect x="-21" y="-9" width="42" height="5" rx="2.5"/><rect x="-21" y="4" width="42" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">乾</text>
+            </g>
+            <g class="tri tri-xun" transform="translate(430.1 169.9)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="42" height="5" rx="2.5"/><rect x="-21" y="-9" width="42" height="5" rx="2.5"/><rect x="-21" y="4" width="17" height="5" rx="2.5"/><rect x="4" y="4" width="17" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">巽</text>
+            </g>
+            <g class="tri tri-kan" transform="translate(484 300)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="17" height="5" rx="2.5"/><rect x="4" y="-22" width="17" height="5" rx="2.5"/><rect x="-21" y="-9" width="42" height="5" rx="2.5"/><rect x="-21" y="4" width="17" height="5" rx="2.5"/><rect x="4" y="4" width="17" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">坎</text>
+            </g>
+            <g class="tri tri-gen" transform="translate(430.1 430.1)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="42" height="5" rx="2.5"/><rect x="-21" y="-9" width="17" height="5" rx="2.5"/><rect x="4" y="-9" width="17" height="5" rx="2.5"/><rect x="-21" y="4" width="17" height="5" rx="2.5"/><rect x="4" y="4" width="17" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">艮</text>
+            </g>
+            <g class="tri tri-kun" transform="translate(300 484)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="17" height="5" rx="2.5"/><rect x="4" y="-22" width="17" height="5" rx="2.5"/><rect x="-21" y="-9" width="17" height="5" rx="2.5"/><rect x="4" y="-9" width="17" height="5" rx="2.5"/><rect x="-21" y="4" width="17" height="5" rx="2.5"/><rect x="4" y="4" width="17" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">坤</text>
+            </g>
+            <g class="tri tri-zhen" transform="translate(169.9 430.1)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="17" height="5" rx="2.5"/><rect x="4" y="-22" width="17" height="5" rx="2.5"/><rect x="-21" y="-9" width="17" height="5" rx="2.5"/><rect x="4" y="-9" width="17" height="5" rx="2.5"/><rect x="-21" y="4" width="42" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">震</text>
+            </g>
+            <g class="tri tri-li" transform="translate(116 300)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="42" height="5" rx="2.5"/><rect x="-21" y="-9" width="17" height="5" rx="2.5"/><rect x="4" y="-9" width="17" height="5" rx="2.5"/><rect x="-21" y="4" width="42" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">离</text>
+            </g>
+            <g class="tri tri-dui" transform="translate(169.9 169.9)">
+              <g class="tri-lines"><rect x="-21" y="-22" width="17" height="5" rx="2.5"/><rect x="4" y="-22" width="17" height="5" rx="2.5"/><rect x="-21" y="-9" width="42" height="5" rx="2.5"/><rect x="-21" y="4" width="42" height="5" rx="2.5"/></g>
+              <text class="tri-name" y="35" text-anchor="middle">兑</text>
+            </g>
+
+            <!-- 太极 -->
+            <g class="taiji" transform="translate(300 300)">
+              <circle class="taiji-bg" r="82"/>
+              <path class="taiji-dark" d="M0,-82 A82,82 0 0 1 0,82 A41,41 0 0 1 0,0 A41,41 0 0 0 0,-82 Z"/>
+              <circle class="taiji-bg" cx="0" cy="-41" r="12"/>
+              <circle class="taiji-dark" cx="0" cy="41" r="12"/>
+            </g>
+
+            <circle class="orbit-dot dot-a" cx="300" cy="18" r="4"/>
+            <circle class="orbit-dot dot-b" cx="18" cy="300" r="3"/>
+          </svg>
+
+          <div class="tech-only hud hud-tl">ORACLE CORE<br><b>64 / 64 HEX ONLINE</b></div>
+          <div class="tech-only hud hud-br">LOCAL COMPUTE<br><b>NO DATA UPLOAD</b></div>
+          <div class="classic-only hero-verse">观乎天文，以察时变<br>观乎人文，以化成天下</div>
+          <div class="classic-only hero-seal">玄枢</div>
+          <div class="orbit-hint tech-only">DRAG 360° TO ROTATE · 可拖动 360° 旋转星盘</div>
+          <div class="orbit-hint classic-only">按住拖动 · 360° 转动星盘</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 推演台 -->
+    <section class="section oracle-section" id="oracle">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="tech-only">01 / INPUT TERMINAL</span><span class="classic-only">卷一 · 问卦</span></div>
+        <h2><span class="tech-only">推演台</span><span class="classic-only">问卦推演</span></h2>
+        <p><span class="tech-only">录入命主生辰与此刻时空，系统按四柱排盘、梅花起卦、体用生克、大运流年四段管线推演，并逐项标注典籍出处。</span><span class="classic-only">一事一占，心诚则简。请填写命主生辰与问卦时刻，余下的推演，交给典籍与数理。</span></p>
+      </div>
+
+      <div class="oracle-layout">
+        <form id="oracle-form" class="panel form-panel reveal" novalidate autocomplete="off">
+          <div class="form-top">
+            <div class="form-title">
+              <span class="ft-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="7" cy="18" r="1.6"/></svg>
+              </span>
+              <span><span class="tech-only">命主信息录入</span><span class="classic-only">命主信息</span><small class="form-sub">带 <i>*</i> 为必填</small></span>
+            </div>
+            <button type="button" class="link-btn" id="fill-demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+              载入示例
+            </button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field span-4">
+              <label for="name">姓名 <i>*</i><span class="hint">签文称谓</span></label>
+              <input id="name" name="name" type="text" maxlength="12" placeholder="请输入姓名或昵称" autocomplete="nickname" required>
+            </div>
+
+            <div class="field span-4">
+              <span class="label" id="gender-label">性别 <i>*</i><span class="hint">定大运顺逆</span></span>
+              <div class="segmented" role="group" aria-labelledby="gender-label">
+                <button type="button" class="seg-btn active" data-gender="male" aria-pressed="true">乾造 · 男</button>
+                <button type="button" class="seg-btn" data-gender="female" aria-pressed="false">坤造 · 女</button>
+              </div>
+            </div>
+
+            <div class="field span-4">
+              <span class="label" id="calendar-label">出生历法 <i>*</i></span>
+              <div class="segmented segmented-cal" role="group" aria-labelledby="calendar-label">
+                <button type="button" class="seg-btn active" data-calendar="solar" aria-pressed="true">公历</button>
+                <button type="button" class="seg-btn" data-calendar="lunar" aria-pressed="false">农历</button>
+                <label class="leap-check" id="leap-wrap" hidden><input type="checkbox" id="leap"><span>闰月</span></label>
+              </div>
+            </div>
+
+            <div class="field span-4">
+              <label for="birth-year">出生日期 <i>*</i><span class="hint" id="date-mode-hint">公历</span></label>
+              <div class="date-group">
+                <select id="birth-year" aria-label="出生年份"></select>
+                <select id="birth-month" aria-label="出生月份"></select>
+                <select id="birth-day" aria-label="出生日期"></select>
+              </div>
+            </div>
+
+            <div class="field span-4">
+              <label for="birth-time">出生时间 <i>*</i><span class="hint">当地时间</span></label>
+              <div class="time-row">
+                <input id="birth-time" type="time" value="12:00" step="60">
+                <span class="shichen-badge" id="shichen-badge">午时</span>
+              </div>
+              <label class="check-inline"><input type="checkbox" id="hour-unknown"><span>时辰不详，暂以午时排盘</span></label>
+            </div>
+
+            <div class="field span-4">
+              <label for="test-time">测试时间 <i>*</i><span class="hint">起卦 · 定流年</span></label>
+              <div class="test-row">
+                <input id="test-time" type="datetime-local" step="60" required>
+                <button type="button" class="mini-btn" id="btn-now" title="使用当前时刻">此刻</button>
+              </div>
+            </div>
+
+            <div class="field span-4">
+              <span class="label" id="method-label">起卦方式 <i>*</i></span>
+              <div class="segmented" role="group" aria-labelledby="method-label">
+                <button type="button" class="seg-btn active" data-method="time" aria-pressed="true">时间起卦</button>
+                <button type="button" class="seg-btn" data-method="number" aria-pressed="false">报数起卦</button>
+              </div>
+            </div>
+
+            <div class="field span-8" id="method-time-note">
+              <span class="label">取数规则 <span class="hint">梅花易数</span></span>
+              <div class="static-note">年支 + 农历月 + 农历日取上卦；再加时支取下卦与动爻，除八取卦、除六取爻。</div>
+            </div>
+
+            <div class="field span-8" id="number-fields" hidden>
+              <span class="label">报数起卦 <i>*</i><span class="hint">三个 1—999 的整数</span></span>
+              <div class="numbers-group">
+                <div class="num-item"><span>第一数 · 上卦</span><input id="num-1" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="如 12"></div>
+                <div class="num-item"><span>第二数 · 下卦</span><input id="num-2" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="如 7"></div>
+                <div class="num-item"><span>第三数 · 动爻</span><input id="num-3" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="如 5"></div>
+              </div>
+            </div>
+
+            <div class="field span-12">
+              <span class="label" id="focus-label">所问事项 <i>*</i><span class="hint">决定详解重点，六项皆有评分</span></span>
+              <div class="topic-picker" role="group" aria-labelledby="focus-label">
+                <button type="button" class="topic-option active" data-focus="overall" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+                  <b>人生运势</b><small>OVERALL</small>
+                </button>
+                <button type="button" class="topic-option" data-focus="marriage" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.4A3.9 3.9 0 0 1 12 7.2 3.9 3.9 0 0 1 19 10.6C19 15.8 12 20 12 20z"/></svg>
+                  <b>婚姻感情</b><small>MARRIAGE</small>
+                </button>
+                <button type="button" class="topic-option" data-focus="career" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-8 4 4 3-4 5 8z"/><path d="M17 4v5M17 4l3 1.5L17 7"/></svg>
+                  <b>事业功名</b><small>CAREER</small>
+                </button>
+                <button type="button" class="topic-option" data-focus="wealth" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".6"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+                  <b>财运</b><small>WEALTH</small>
+                </button>
+                <button type="button" class="topic-option" data-focus="study" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 16h12M9 8h6M9 11h4"/></svg>
+                  <b>学业考试</b><small>STUDY</small>
+                </button>
+                <button type="button" class="topic-option" data-focus="health" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-7 5-12 14-13 0 9-5 13-11 13H5z"/><path d="M5 19c3-4 6-6 10-7.5"/></svg>
+                  <b>健康平安</b><small>HEALTH</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field span-12">
+              <label for="intention">心中所念 <span class="hint">选填 · 仅作签文题记，不参与计分</span></label>
+              <input id="intention" type="text" maxlength="40" placeholder="例如：未来一年，哪件事最值得我投入？">
+            </div>
+          </div>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+
+          <div class="form-footer">
+            <p class="form-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              全部计算在你的浏览器本地完成，出生信息不会上传服务器；结果仅作传统文化与娱乐参考。
+            </p>
+            <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+              <span class="tech-only">启动推演</span><span class="classic-only">起卦推演</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <aside class="oracle-aside">
+          <div class="panel aside-card reveal">
+            <div class="aside-head"><span class="pulse-dot" aria-hidden="true"></span><span class="tech-only">PIPELINE // 推演管线</span><span class="classic-only">问卦须知</span></div>
+            <h3><span class="tech-only">五段推演管线</span><span class="classic-only">一事一占，循序渐进</span></h3>
+            <ol class="pipeline">
+              <li><b>四柱排盘</b><span>公历 / 农历换算 · 节气月令 · 十神藏干 · 纳音长生</span></li>
+              <li><b>梅花起卦</b><span>时间起卦或报数起卦 · 本卦 · 互卦 · 变卦</span></li>
+              <li><b>体用生克</b><span>辨体卦用卦 · 五行生克 · 四时卦气 · 动爻取辞</span></li>
+              <li><b>大运流年</b><span>阳男阴女顺逆 · 当前大运 · 测试流年 · 扶抑喜忌</span></li>
+              <li><b>典籍缀合</b><span>取六部典籍原文与义理 · 逐项标注出处</span></li>
+            </ol>
+          </div>
+
+          <div class="panel aside-quote reveal">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="tech-only">君子居则观其象而玩其辞，动则观其变而玩其占。</p>
+            <p class="classic-only">君子居则观其象而玩其辞，<br>动则观其变而玩其占。</p>
+            <cite>《周易 · 系辞上》</cite>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 卦签结果 -->
+    <section class="report-section" id="report" hidden aria-live="polite">
+      <div id="report-content"></div>
+    </section>
+
+    <!-- 典籍 -->
+    <section class="section classics-section" id="classics">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="tech-only">03 / SOURCE LIBRARY</span><span class="classic-only">卷三 · 典籍</span></div>
+        <h2><span class="tech-only">推演所依典籍</span><span class="classic-only">所依典籍</span></h2>
+        <p><span class="tech-only">只选业内公认、版本流传有绪的六部典籍：以《周易》立象，以《梅花易数》起卦辨体用，以子平四书定命局旺衰、喜用与调候。</span><span class="classic-only">立象以《周易》，辨体用以《梅花》，论命则以《渊海子平》《三命通会》《滴天髓》《穷通宝鉴》为纲。点击任意典籍，可展阅原文与取用要义。</span></p>
+      </div>
+      <!-- 静态预渲染六部典籍（便于搜索引擎抓取；脚本初始化后由 renderClassics 接管交互） -->
+      <div class="classics-grid" id="classics-grid">
+        <article class="panel book-card" data-book-card="zhouyi">
+          <div class="book-top"><span class="book-no">01 / 06</span><span class="book-tag">群经之首 · 象数之源</span></div>
+          <h3>《周易》</h3>
+          <div class="book-author">先秦 · 相传伏羲画卦、文王系辞、孔子作传</div>
+          <blockquote class="book-quote">天行健，君子以自强不息。<cite>《周易·乾卦·象传》</cite></blockquote>
+          <p class="book-intro">六十四卦、三百八十四爻，以卦象与爻辞呈现天地人事的变化之道。本次推演以本卦、互卦、变卦的卦爻辞作为卦象解读的根本文本。</p>
+          <button type="button" class="book-more" data-book="zhouyi"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="panel book-card" data-book-card="meihua">
+          <div class="book-top"><span class="book-no">02 / 06</span><span class="book-tag">先天起卦 · 体用生克</span></div>
+          <h3>《梅花易数》</h3>
+          <div class="book-author">宋 · 邵雍（旧题）</div>
+          <blockquote class="book-quote">体为己身之兆，用为应事之端。体宜受用卦之生，用宜见体卦之克。<cite>《梅花易数·体用总诀》</cite></blockquote>
+          <p class="book-intro">以先天八卦数起卦，以体卦为主、用卦为事，互卦主过程、变卦主结局，再参四时卦气旺衰判断吉凶。</p>
+          <button type="button" class="book-more" data-book="meihua"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="panel book-card" data-book-card="yuanhai">
+          <div class="book-top"><span class="book-no">03 / 06</span><span class="book-tag">子平法度 · 十神财官</span></div>
+          <h3>《渊海子平》</h3>
+          <div class="book-author">宋 · 徐大升（旧题）</div>
+          <blockquote class="book-quote">人禀天地，命属阴阳，生居覆载之内，尽在五行之中。欲知贵贱，先观月令乃提纲；次断吉凶，专用日干为主本。<cite>《渊海子平·继善篇》</cite></blockquote>
+          <p class="book-intro">以日干为主、月令为提纲，建立比劫、食伤、财星、官杀、印星的十神体系，是本次命局分析的骨架。</p>
+          <button type="button" class="book-more" data-book="yuanhai"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="panel book-card" data-book-card="sanming">
+          <div class="book-top"><span class="book-no">04 / 06</span><span class="book-tag">命理集成 · 五行中和</span></div>
+          <h3>《三命通会》</h3>
+          <div class="book-author">明 · 万民英</div>
+          <blockquote class="book-quote">是以五行不可偏枯，务禀中和之气。<cite>《三命通会·卷十一·继善篇》</cite></blockquote>
+          <p class="book-intro">集明代以前命理之大成，强调五行不可偏枯、贵在中和，本次用于五行平衡、健康倾向与大运扶抑的参照。</p>
+          <button type="button" class="book-more" data-book="sanming"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="panel book-card" data-book-card="ditiansui">
+          <div class="book-top"><span class="book-no">05 / 06</span><span class="book-tag">旺衰真机 · 扶抑体用</span></div>
+          <h3>《滴天髓》</h3>
+          <div class="book-author">旧题宋 · 京图撰，明 · 刘基注，清 · 任铁樵增注</div>
+          <blockquote class="book-quote">道有体用，不可以一端论也，要在扶之抑之得其宜。<cite>《滴天髓·体用》</cite></blockquote>
+          <p class="book-intro">以旺衰、扶抑、体用、寒暖论命，是本次判断日主强弱与喜用神的主轴。</p>
+          <button type="button" class="book-more" data-book="ditiansui"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="panel book-card" data-book-card="qiongtong">
+          <div class="book-top"><span class="book-no">06 / 06</span><span class="book-tag">调候为急 · 寒暖燥湿</span></div>
+          <h3>《穷通宝鉴》</h3>
+          <div class="book-author">清 · 余春台编（原名《栏江网》）</div>
+          <blockquote class="book-quote">春月之木，渐有生长之象。初春犹有余寒，当以火温暖，则有舒畅之美。<cite>《穷通宝鉴·论木》</cite></blockquote>
+          <p class="book-intro">以月令气候寒暖燥湿为先，取调候用神。本次用于冬夏生人的寒暖平衡与喜用参考。</p>
+          <button type="button" class="book-more" data-book="qiongtong"><span>展阅取用要义</span><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 常见问题（静态内容，面向访客与搜索引擎） -->
+    <section class="section faq-section" id="faq">
+      <div class="section-head">
+        <div class="section-index"><span class="tech-only">04 / FAQ</span><span class="classic-only">卷四 · 问答</span></div>
+        <h2><span class="tech-only">常见问题</span><span class="classic-only">问与答</span></h2>
+        <p><span class="tech-only">关于玄枢的推演方式、理论依据、隐私保护与付费解锁，这里有最常见的问题与解答。</span><span class="classic-only">关于起卦之法、所依典籍、隐私与解锁，常见疑问具列于下。</span></p>
+      </div>
+      <div class="faq-grid">
+        <article class="panel faq-item">
+          <h3>玄枢是什么？是一款什么样的算卦工具？</h3>
+          <p>玄枢（XUANSHU）是一款免费的在线 AI 算卦推演应用。它把《周易》《梅花易数》《渊海子平》《三命通会》《滴天髓》《穷通宝鉴》六部传统典籍的规则整理为本地推演引擎，结合命主生辰与测试时间，生成可溯源、可解释的六十四卦卦签、四柱八字命盘与半仙解读。无需安装，手机、平板与电脑浏览器均可直接使用，基础推演完全免费。</p>
+        </article>
+        <article class="panel faq-item">
+          <h3>玄枢如何起卦和排盘？</h3>
+          <p>玄枢支持两种梅花易数起卦方式：时间起卦按年支、农历月、农历日取上卦，再加时支取下卦与动爻；报数起卦由用户输入三个 1—999 的整数，分别定为上卦、下卦与动爻。同时按公历或农历生辰排定四柱八字，推算十神藏干、旺衰喜用、大运流年，并排出本卦、互卦、变卦，参合体用生克与四时卦气给出解读。</p>
+        </article>
+        <article class="panel faq-item">
+          <h3>使用玄枢算卦需要提供哪些信息？出生时辰不详怎么办？</h3>
+          <p>只需填写姓名或昵称、性别、出生日期（公历或农历均可）、出生时间、测试时间与所问事项，选填一句心中所念。若出生时辰不详，可勾选「时辰不详，暂以午时排盘」，卦签中会明确标注该前提。所问事项涵盖人生运势、婚姻感情、事业功名、财运、学业考试与健康平安六个方向。</p>
+        </article>
+        <article class="panel faq-item">
+          <h3>我的出生信息和个人隐私会泄露吗？</h3>
+          <p>排盘与推演在你的浏览器本地完成，出生信息不会上传服务器。仅当你主动点击「付费解锁」时，所填信息会随订单提交到服务器，用于生成并恢复半仙解读；解锁记录保存在你本机浏览器与当前浏览器身份（服务端会话）下，不会公开展示或分享给第三方。</p>
+        </article>
+        <article class="panel faq-item">
+          <h3>卦签结果是固定的吗？同一个问题可以反复算吗？</h3>
+          <p>卦签由签号标识，签号由测试时间决定：同一输入与同一测试时间会得到可复现的卦签，更换测试时间则会生成新的签号。传统上讲究「一事一占」，建议同一问题不要短时间内反复起卦；结果仅作传统文化研究、娱乐与自我省思参考，不构成医疗、投资、法律、婚恋或职业等现实决策建议。</p>
+        </article>
+        <article class="panel faq-item">
+          <h3>半仙解读包含什么？如何解锁与下载完整卦签？</h3>
+          <p>基础卦签与命盘可免费查看。通过支付宝购买权益并核销解锁半仙解读后，可查看格局总纲、十神心性、五年流年、所问深断、六事次序、开运忌避六张深度卡，以及要点速览与延伸问答，并可将包含全部解读的单文件 HTML 卦签下载到本地离线保存。当前支持支付宝收款，支付状态与权益以服务端查询、核销结果为准。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal" aria-hidden="true"><span>玄</span><span>枢</span></span>
+        <div>
+          <strong>玄枢 · AI 算卦推演</strong>
+          <span>观象 · 推数 · 知机</span>
+        </div>
+      </div>
+      <p class="footer-note">本工具以中国传统典籍为文化理论框架，所有推演结果仅供传统文化研究、娱乐与自我省思，不构成医疗、投资、法律、婚恋或职业等现实决策建议。命运始终掌握在自己手中。</p>
+      <div class="footer-meta">
+        <span>历法与节气换算：<a href="https://github.com/6tail/lunar-javascript" target="_blank" rel="noopener">lunar-javascript</a>（MIT）</span>
+        <span>卦爻辞参校通行本《周易》</span>
+        <span>© <span id="year-now">2026</span> 玄枢 XUANSHU</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 推演加载层 -->
+  <div class="loading-overlay" id="loading" hidden aria-live="polite" aria-busy="true">
+    <div class="loading-box panel">
+      <div class="loading-stage" id="loading-stage" aria-hidden="true">
+        <div class="loading-bagua" id="loading-bagua"></div>
+        <div class="loading-fallback">
+          <div class="loading-orbit">
+            <span class="lo-ring lo-ring-1"></span>
+            <span class="lo-ring lo-ring-2"></span>
+            <span class="lo-core">易</span>
+          </div>
+        </div>
+      </div>
+      <div class="loading-kicker"><span class="tech-only">CALCULATING // 推演中</span><span class="classic-only">静候 · 卦成</span></div>
+      <h3 id="loading-title">正在推演命盘与卦象</h3>
+      <ul class="loading-steps" id="loading-steps">
+        <li><span class="ls-dot"></span><span>校验生辰，换算农历与节气月令</span></li>
+        <li><span class="ls-dot"></span><span>排定四柱，推演十神、旺衰与喜用</span></li>
+        <li><span class="ls-dot"></span><span>依时起卦，排出本卦、互卦、变卦</span></li>
+        <li><span class="ls-dot"></span><span>辨明体用，参合大运、流年与卦气</span></li>
+        <li><span class="ls-dot"></span><span>缀合典籍出处，生成卦签</span></li>
+      </ul>
+      <div class="loading-bar"><span id="loading-progress"></span></div>
+    </div>
+  </div>
+
+  <!-- 典籍弹窗 -->
+  <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="关闭典籍详情">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-body" id="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- 付费解锁弹窗 -->
+  <div class="pay-overlay" id="pay-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <div class="pay-box panel">
+      <button type="button" class="dialog-close" id="pay-close" aria-label="关闭支付窗口">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="pay-body" id="pay-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/lunar.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/bagua3d.js"></script>
+  <script src="js/cosmos3d.js"></script>
+  <script src="js/iching-data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
